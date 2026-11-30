@@ -104,7 +104,7 @@ SerializationHandlerFactory::getInstance()
 
 #### Lazy handlers
 
-A handler with heavy dependencies can be registered by class name with `cereal_lazy()`. We build it the first time a value of its type is serialized or deserialized, through the Laravel container when one is present and with `new` otherwise.
+A handler with heavy dependencies can be registered by class name with `cereal_lazy()`. The handler is built the first time a value of its type is serialized or deserialized. It is resolved through the Laravel container when one is present, or with `new` otherwise.
 
 ```php
 SerializationHandlerFactory::getInstance()
