@@ -102,6 +102,15 @@ SerializationHandlerFactory::getInstance()
     ->addHandler(User::class, new UserHandler($userRepository));
 ```
 
+#### Lazy handlers
+
+A handler with heavy dependencies can be registered by class name with `addLazyHandler()`. It gets built the first time a value of its type is serialized or deserialized.
+
+```php
+SerializationHandlerFactory::getInstance()
+    ->addLazyHandler(User::class, UserHandler::class);
+```
+
 Now, when working with our object that will be serialized, and if it contains a `User` instance, it will automatically be serialized and deserialized using our handler.
 
 ```php
