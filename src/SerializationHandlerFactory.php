@@ -54,4 +54,22 @@ class SerializationHandlerFactory implements Contracts\SerializationHandlerFacto
     {
         $this->handlers[$type] = $handler;
     }
+
+    /**
+     * @param array<string, class-string<SerializationHandler>> $handlers
+     */
+    public function addLazyHandlers(array $handlers): void
+    {
+        foreach ($handlers as $type => $handler) {
+            $this->addLazyHandler($type, $handler);
+        }
+    }
+
+    /**
+     * @param class-string<SerializationHandler> $handler
+     */
+    public function addLazyHandler(string $type, string $handler): void
+    {
+        $this->addHandler($type, new LazySerializationHandler($handler));
+    }
 }

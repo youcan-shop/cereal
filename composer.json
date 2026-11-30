@@ -16,10 +16,7 @@
     "autoload": {
         "psr-4": {
             "YouCanShop\\Cereal\\": "src/"
-        },
-        "files": [
-            "src/helpers.php"
-        ]
+        }
     },
     "autoload-dev": {
         "psr-4": {
