@@ -102,6 +102,15 @@ SerializationHandlerFactory::getInstance()
     ->addHandler(User::class, new UserHandler($userRepository));
 ```
 
+#### Lazy handlers
+
+A handler with heavy dependencies can be registered by class name with `cereal_lazy()`. We build it the first time a value of its type is serialized or deserialized, through the Laravel container when one is present and with `new` otherwise.
+
+```php
+SerializationHandlerFactory::getInstance()
+    ->addHandler(User::class, cereal_lazy(UserHandler::class));
+```
+
 Now, when working with our object that will be serialized, and if it contains a `User` instance, it will automatically be serialized and deserialized using our handler.
 
 ```php
